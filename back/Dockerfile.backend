@@ -1,0 +1,22 @@
+# Stage 0: Build backend
+FROM python:3.13-slim AS backend
+
+WORKDIR /app
+
+# Install backend dependencies
+COPY backend/requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy backend source code
+COPY backend/app ./app
+
+# Optional: Copy built frontend if serving via backend
+# Make sure this image name matches your frontend build stage
+# or use Docker Compose multi-stage reference
+# COPY --from=frontend_builder /app/dist ./app/frontend_dist
+
+# Set environment variables and ports
+ENV ENV=${ENV:-dev}
+EXPOSE ${BACKEND_PORT:-8000}
+
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
