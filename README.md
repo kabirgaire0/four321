@@ -10,3 +10,26 @@ ENV=dev docker-compose up --build
 
 # Production
 ENV=prod docker-compose up --build
+
+
+```
+fullstack-app/
+├── back/
+│   ├── backend/
+│   │   ├── app/
+│   │   │   └── main.py
+│   │   └── requirements.txt
+│   └── Dockerfile.backend
+├── front/
+│   ├── frontend/
+│   │   ├── src/
+│   │   │   └── App.jsx
+│   │   └── public/
+│   │       └── vite.svg
+│   └── Dockerfile.frontend
+├── infra/
+│   └── main.tf
+├── scripts/
+├── docker-compose.yml
+└── .env
+```
